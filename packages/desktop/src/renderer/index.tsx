@@ -29,6 +29,7 @@ import { availableStartupServer, readyWslConnections } from "./wsl/connections"
 import "./styles.css"
 import { Splash } from "@opencode-ai/ui/logo"
 import { useTheme } from "@opencode-ai/ui/theme/context"
+import { Sub2ApiInitDialog } from "./sub2api-init"
 
 const root = document.getElementById("root")
 if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
@@ -423,6 +424,7 @@ function DesktopRoot(props: { windowState: DesktopWindowState }) {
               }
             >
               <Inner />
+              <Sub2ApiInitDialog />
             </AppInterface>
           )}
         </Show>

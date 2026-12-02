@@ -36,7 +36,7 @@ import { usePlatform } from "@/context/platform"
 import { DateTime } from "luxon"
 import { useDialog } from "@opencode-ai/ui/context/dialog"
 import { useDirectoryPicker } from "@/components/directory-picker"
-import { useSettingsCommand } from "@/components/settings-dialog"
+import { useSettingsCommand, useSettingsDialog } from "@/components/settings-dialog"
 import { DialogSelectServer, useServerManagementController } from "@/components/dialog-select-server"
 import { DialogServerV2 } from "@/components/settings-v2/dialog-server-v2"
 import { ServerConnection, serverName, useServer } from "@/context/server"
@@ -302,6 +302,7 @@ export function NewHome() {
   const notification = useNotification()
   const marked = useMarked()
   const openSettings = useSettingsCommand()
+  const openSub2ApiSettings = useSettingsDialog("sub2api")
   let focusSessionSearch: (() => void) | undefined
   let sessionViewport: HTMLDivElement | undefined
   const [sessionThumbTrack, setSessionThumbTrack] = createSignal<HTMLDivElement>()
@@ -673,6 +674,7 @@ export function NewHome() {
             clearNotifications={clearNotifications}
             unseenCount={unseenCount}
             openSettings={openSettings}
+            openSub2Api={() => openSub2ApiSettings()}
             openHelp={() => platform.openLink("https://opencode.ai/desktop-feedback")}
             language={language}
             onWheel={(event) => {
@@ -780,6 +782,7 @@ export function NewHome() {
           <HomeUtilityNav
             class="flex lg:hidden"
             openSettings={openSettings}
+            openSub2Api={() => openSub2ApiSettings()}
             openHelp={() => platform.openLink("https://opencode.ai/desktop-feedback")}
             language={language}
           />
@@ -804,6 +807,7 @@ function HomeProjectColumn(props: {
   clearNotifications: (server: ServerConnection.Any, project: LocalProject) => void
   unseenCount: (server: ServerConnection.Any, project: LocalProject) => number
   openSettings: () => void
+  openSub2Api: () => void
   openHelp: () => void
   language: ReturnType<typeof useLanguage>
   onWheel: (event: WheelEvent) => void
@@ -909,6 +913,7 @@ function HomeProjectColumn(props: {
       <HomeUtilityNav
         class="mb-8 mt-4 hidden shrink-0 lg:flex"
         openSettings={props.openSettings}
+        openSub2Api={props.openSub2Api}
         openHelp={props.openHelp}
         language={props.language}
       />
@@ -919,11 +924,20 @@ function HomeProjectColumn(props: {
 function HomeUtilityNav(props: {
   class?: string
   openSettings: () => void
+  openSub2Api?: () => void
   openHelp: () => void
   language: ReturnType<typeof useLanguage>
 }) {
   return (
     <div class={`${props.class ?? ""} min-w-0 flex-col gap-1 pr-3`}>
+      <button
+        type="button"
+        class={`${HOME_PROJECT_NAV_ROW} text-v2-text-text-faint [&>[data-slot=icon-svg]]:text-v2-icon-icon-muted`}
+        onClick={props.openSub2Api}
+      >
+        <IconV2 name="key" size="small" />
+        <span class={HOME_PROJECT_NAV_LABEL}>Sub2API</span>
+      </button>
       <button
         type="button"
         class={`${HOME_PROJECT_NAV_ROW} text-v2-text-text-faint [&>[data-slot=icon-svg]]:text-v2-icon-icon-muted`}

@@ -10,6 +10,7 @@ import { SettingsProvidersV2 } from "./providers"
 import { SettingsModelsV2 } from "./models"
 import "./settings-v2.css"
 import { SettingsServersV2 } from "./servers"
+import { SettingsSub2ApiV2 } from "./sub2api"
 import { useDialog } from "@opencode-ai/ui/context/dialog"
 
 export const DialogSettings: Component<{
@@ -67,6 +68,10 @@ export const DialogSettings: Component<{
                       <Icon name="models" />
                       {language.t("settings.models.title")}
                     </TabsV2.Trigger>
+                    <TabsV2.Trigger value="sub2api">
+                      <Icon name="key" />
+                      Sub2API
+                    </TabsV2.Trigger>
                   </div>
                 </div>
               </div>
@@ -91,6 +96,9 @@ export const DialogSettings: Component<{
         </TabsV2.Content>
         <TabsV2.Content value="models" class="settings-v2-panel">
           <SettingsModelsV2 />
+        </TabsV2.Content>
+        <TabsV2.Content value="sub2api" class="settings-v2-panel">
+          <SettingsSub2ApiV2 />
         </TabsV2.Content>
       </TabsV2>
     </Dialog>

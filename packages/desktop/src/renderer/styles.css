@@ -1,0 +1,111 @@
+/* ===== OpenCode Desktop - Premium Enhancements =====
+ * Follows Ethereal Glass aesthetic with OLED black + indigo/cyan accents
+ * Double-bezel architecture, fluid transitions, no banned patterns
+ */
+
+/* Smooth global transitions */
+* {
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Premium scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.35);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: #e2e8f0;
+}
+
+/* Focus ring refinement */
+*:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Subtle grain overlay for depth - fixed, pointer-events-none */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' /%3E%3C/svg%3E");
+}
+
+/* Smooth page transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  body::after {
+    display: none;
+  }
+}
+
+/* ===== Sub2API Init Dialog Styles (mirrors settings-v2/sub2api.css) ===== */
+
+.sub2api-login-header { display:flex;flex-direction:column;align-items:center;gap:0.5rem;margin-bottom:2rem }
+.sub2api-logo { margin-bottom:0.5rem }
+.sub2api-login-title { font-size:1.75rem;font-weight:700;letter-spacing:-0.02em;background:linear-gradient(135deg,#a5b4fc,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text }
+.sub2api-login-subtitle { font-size:0.85rem;color:rgba(148,163,184,0.7);letter-spacing:0.08em;text-transform:uppercase }
+.sub2api-mode-tabs { display:flex;background:rgba(15,23,42,0.6);border-radius:0.75rem;padding:0.25rem;margin-bottom:1.5rem;border:1px solid rgba(71,85,105,0.3) }
+.sub2api-mode-tab { flex:1;padding:0.5rem 1rem;border-radius:0.6rem;font-size:0.85rem;font-weight:500;color:rgba(148,163,184,0.7);transition:all 0.3s cubic-bezier(0.32,0.72,0,1);border:none;background:transparent;cursor:pointer }
+.sub2api-mode-tab.active { background:rgba(99,102,241,0.2);color:#a5b4fc;box-shadow:0 1px 3px rgba(0,0,0,0.2) }
+.sub2api-login-form { display:flex;flex-direction:column;gap:1rem }
+.sub2api-field { display:flex;flex-direction:column;gap:0.4rem }
+.sub2api-field-label { font-size:0.8rem;font-weight:500;color:rgba(148,163,184,0.8);text-transform:uppercase;letter-spacing:0.05em }
+.sub2api-input { padding:0.7rem 0.9rem;background:rgba(15,23,42,0.5);border:1px solid rgba(71,85,105,0.3);border-radius:0.6rem;color:#e2e8f0;font-size:0.9rem;transition:border-color 0.3s ease,box-shadow 0.3s ease;outline:none;font-family:inherit;width:100%;box-sizing:border-box }
+.sub2api-input:focus { border-color:rgba(99,102,241,0.5);box-shadow:0 0 0 3px rgba(99,102,241,0.1) }
+.sub2api-input::placeholder { color:rgba(148,163,184,0.4) }
+.sub2api-error { padding:0.6rem 0.9rem;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:0.5rem;color:#fca5a5;font-size:0.85rem }
+.sub2api-submit-btn { display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;padding:0.75rem 1.5rem;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:0.75rem;color:white;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.3s cubic-bezier(0.32,0.72,0,1);box-shadow:0 2px 12px rgba(99,102,241,0.3);font-family:inherit;text-decoration:none }
+.sub2api-submit-btn:hover:not(:disabled) { transform:translateY(-1px);box-shadow:0 4px 20px rgba(99,102,241,0.4) }
+.sub2api-submit-btn:active:not(:disabled) { transform:translateY(0) scale(0.98) }
+.sub2api-submit-btn:disabled { opacity:0.6;cursor:not-allowed }
+.sub2api-login-footer { display:flex;justify-content:center;gap:1rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(71,85,105,0.2) }
+.sub2api-link { display:inline-flex;align-items:center;gap:0.4rem;color:#818cf8;font-size:0.85rem;text-decoration:none;transition:color 0.2s ease }
+.sub2api-link:hover { color:#a5b4fc }
+.sub2api-api-url-input { display:flex;gap:0.5rem }
+.sub2api-api-url-input .sub2api-input { flex:1 }
+.sub2api-icon-btn { display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;background:rgba(71,85,105,0.2);border:1px solid rgba(71,85,105,0.3);border-radius:0.6rem;color:#94a3b8;cursor:pointer;transition:all 0.2s ease;padding:0 }
+.sub2api-icon-btn:hover { background:rgba(71,85,105,0.4);color:#e2e8f0 }
+.sub2api-dialog { padding:1.5rem;min-width:400px }
+.sub2api-settings { display:flex;flex-direction:column;height:100%;color:var(--text-primary,#e2e8f0);font-family:inherit }
