@@ -98,7 +98,7 @@ const logoutEffect = Effect.fn("sub2api.logout")(function* () {
   yield* s.start("Logging out...")
 
   yield* Effect.tryPromise(() => client.logout(config.refresh_token ?? undefined)).pipe(
-    Effect.catchAll(() => Effect.void),
+    Effect.catch(() => Effect.void),
   )
 
   clearConfig()
@@ -161,7 +161,7 @@ const listKeysEffect = Effect.fn("sub2api.keys.list")(function* () {
   for (const key of result.items) {
     const isActive = config.selected_key_id === key.id
     const activeMark = isActive ? UI.Style.TEXT_SUCCESS + " ●" + UI.Style.TEXT_NORMAL : "  "
-    const statusColor = key.status === "active" ? UI.Style.TEXT_SUCCESS : UI.Style.TEXT_WARN
+    const statusColor = key.status === "active" ? UI.Style.TEXT_SUCCESS : UI.Style.TEXT_WARNING
     yield* println(
       `${activeMark} ${highlight(key.name)}  ${dim("ID:" + key.id)}  ${statusColor}${key.status}${UI.Style.TEXT_NORMAL}`,
     )

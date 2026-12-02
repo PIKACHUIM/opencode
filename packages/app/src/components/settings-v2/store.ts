@@ -29,14 +29,13 @@ export function createSub2ApiStore(platform: Platform, onKeyChange?: (key: ApiKe
 
   // Load config from storage
   if (storage) {
-    storage.getItem(STORAGE_KEY).then((raw) => {
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw)
-          setConfig(parsed)
-        } catch {}
-      }
-    })
+    void (async () => {
+      const raw = await storage.getItem(STORAGE_KEY)
+      if (!raw) return
+      try {
+        setConfig(JSON.parse(raw))
+      } catch {}
+    })()
   }
 
   const persist = (next: Sub2ApiConfig) => {

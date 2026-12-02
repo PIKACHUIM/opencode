@@ -1,5 +1,6 @@
-import { createSignal, createEffect, onMount, Show } from "solid-js"
+import { createSignal, onMount, Show } from "solid-js"
 import { DialogV2 } from "@opencode-ai/ui/v2/dialog-v2"
+import { useDialog } from "@opencode-ai/ui/context/dialog"
 import { Icon } from "@opencode-ai/ui/icon"
 import { Spinner } from "@opencode-ai/ui/spinner"
 import { usePlatform } from "@opencode-ai/app"
@@ -38,25 +39,22 @@ async function saveConfig(platform: Platform, config: Sub2ApiConfig) {
 
 export function Sub2ApiInitDialog() {
   const platform = usePlatform()
-  const [open, setOpen] = createSignal(false)
-  const [checked, setChecked] = createSignal(false)
+  const dialog = useDialog()
 
   onMount(async () => {
     const config = await loadConfig(platform)
-    setChecked(true)
-    // Show dialog if not logged in
-    if (!config?.access_token) {
-      setTimeout(() => setOpen(true), 500)
-    }
+    // Show the onboarding dialog only when no account is connected yet.
+    if (config?.access_token) return
+    setTimeout(() => {
+      dialog.show(() => (
+        <DialogV2 size="normal">
+          <LoginContent platform={platform} onClose={() => dialog.close()} />
+        </DialogV2>
+      ))
+    }, 500)
   })
 
-  return (
-    <Show when={checked() && open()}>
-      <DialogV2 open={open()} onOpenChange={(v) => setOpen(v)}>
-        <LoginContent platform={platform} onClose={() => setOpen(false)} />
-      </DialogV2>
-    </Show>
-  )
+  return null
 }
 
 function LoginContent(props: { platform: Platform; onClose: () => void }) {
@@ -147,7 +145,7 @@ function LoginContent(props: { platform: Platform; onClose: () => void }) {
               placeholder="https://llmapi.opkg.cn"
             />
             <button type="button" class="sub2api-icon-btn" onClick={() => setApiUrl(DEFAULT_API_URL)} title="Reset">
-              <Icon name="undo" />
+              <Icon name="reset" />
             </button>
           </div>
         </div>
@@ -194,7 +192,7 @@ function LoginContent(props: { platform: Platform; onClose: () => void }) {
           Skip for now
         </button>
         <a href="https://llmapi.opkg.cn" target="_blank" class="sub2api-link">
-          <Icon name="external-link" />
+          <Icon name="square-arrow-top-right" />
           Visit Website
         </a>
       </div>

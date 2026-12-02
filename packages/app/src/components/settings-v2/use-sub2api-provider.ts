@@ -9,8 +9,8 @@ export function useSub2ApiProviderRegistration() {
   const serverSync = useServerSync()
 
   async function registerKeyAsProvider(key: ApiKeyInfo, apiUrl: string) {
-    const currentConfig = serverSync.data.config ?? {}
-    const providers = { ...(currentConfig.provider as Record<string, any> ?? {}) }
+    const currentConfig = serverSync().data.config ?? {}
+    const providers = { ...((currentConfig.provider as Record<string, any>) ?? {}) }
 
     // Register or update the "sub2api" provider
     providers["sub2api"] = {
@@ -25,18 +25,18 @@ export function useSub2ApiProviderRegistration() {
       models: providers["sub2api"]?.models ?? {},
     }
 
-    await serverSync.updateConfig({
+    await serverSync().updateConfig({
       ...currentConfig,
       provider: providers,
     } as any)
   }
 
   async function unregisterProvider() {
-    const currentConfig = serverSync.data.config ?? {}
-    const providers = { ...(currentConfig.provider as Record<string, any> ?? {}) }
+    const currentConfig = serverSync().data.config ?? {}
+    const providers = { ...((currentConfig.provider as Record<string, any>) ?? {}) }
     delete providers["sub2api"]
 
-    await serverSync.updateConfig({
+    await serverSync().updateConfig({
       ...currentConfig,
       provider: Object.keys(providers).length > 0 ? providers : undefined,
     } as any)

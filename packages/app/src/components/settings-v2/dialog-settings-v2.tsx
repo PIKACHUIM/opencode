@@ -69,7 +69,7 @@ export const DialogSettings: Component<{
                       {language.t("settings.models.title")}
                     </TabsV2.Trigger>
                     <TabsV2.Trigger value="sub2api">
-                      <Icon name="key" />
+                      <Icon name="link" />
                       Sub2API
                     </TabsV2.Trigger>
                   </div>

@@ -2,7 +2,6 @@ import { createSignal, createEffect, createMemo, For, Show, Switch, Match, onMou
 import { ButtonV2 } from "@opencode-ai/ui/v2/button-v2"
 import { TextInputV2 } from "@opencode-ai/ui/v2/text-input-v2"
 import { SelectV2 } from "@opencode-ai/ui/v2/select-v2"
-import { BadgeV2 } from "@opencode-ai/ui/v2/badge-v2"
 import { DialogV2 } from "@opencode-ai/ui/v2/dialog-v2"
 import { Icon } from "@opencode-ai/ui/icon"
 import { TabsV2 } from "@opencode-ai/ui/v2/tabs-v2"
@@ -10,7 +9,7 @@ import { Spinner } from "@opencode-ai/ui/spinner"
 import { useDialog } from "@opencode-ai/ui/context/dialog"
 import { showToast } from "@/utils/toast"
 import { usePlatform } from "@/context/platform"
-import type { Sub2ApiConfig, UserInfo, ApiKeyInfo, GroupInfo, UsageStats, WalletInfo, TransactionRecord } from "./types"
+import type { ApiKeyInfo, GroupInfo, UsageStats, WalletInfo, TransactionRecord } from "./types"
 import { createSub2ApiStore } from "./store"
 import { useSub2ApiProviderRegistration } from "./use-sub2api-provider"
 import "./sub2api.css"
@@ -147,7 +146,7 @@ function LoginView(props: { store: ReturnType<typeof createSub2ApiStore>; dialog
 
         <div class="sub2api-login-footer">
           <a href="https://llmapi.opkg.cn" target="_blank" class="sub2api-link">
-            <Icon name="external-link" />
+            <Icon name="square-arrow-top-right" />
             Visit Website
           </a>
         </div>
@@ -164,7 +163,7 @@ function LoginView(props: { store: ReturnType<typeof createSub2ApiStore>; dialog
             placeholder="https://llmapi.opkg.cn"
           />
           <button class="sub2api-icon-btn" onClick={() => props.store.setApiUrl("https://llmapi.opkg.cn")} title="Reset to default">
-            <Icon name="undo" />
+            <Icon name="reset" />
           </button>
         </div>
       </div>
@@ -196,11 +195,11 @@ function LoggedInView(props: {
         </div>
         <div class="sub2api-user-actions">
           <a href="https://llmapi.opkg.cn" target="_blank" class="sub2api-link-sm">
-            <Icon name="external-link" />
+            <Icon name="square-arrow-top-right" />
             Website
           </a>
           <button class="sub2api-link-sm danger" onClick={() => props.store.logout()}>
-            <Icon name="log-out" />
+            <Icon name="arrow-left" />
             Logout
           </button>
         </div>
@@ -208,23 +207,23 @@ function LoggedInView(props: {
 
       <div class="sub2api-tabs">
         <button class={`sub2api-tab ${props.tab === "overview" ? "active" : ""}`} onClick={() => props.setTab("overview")}>
-          <Icon name="dashboard" />
+          <Icon name="dash" />
           Overview
         </button>
         <button class={`sub2api-tab ${props.tab === "keys" ? "active" : ""}`} onClick={() => props.setTab("keys")}>
-          <Icon name="key" />
+          <Icon name="link" />
           API Keys
         </button>
         <button class={`sub2api-tab ${props.tab === "usage" ? "active" : ""}`} onClick={() => props.setTab("usage")}>
-          <Icon name="chart" />
+          <Icon name="status" />
           Usage
         </button>
         <button class={`sub2api-tab ${props.tab === "wallet" ? "active" : ""}`} onClick={() => props.setTab("wallet")}>
-          <Icon name="wallet" />
+          <Icon name="download" />
           Wallet
         </button>
         <button class={`sub2api-tab ${props.tab === "settings" ? "active" : ""}`} onClick={() => props.setTab("settings")}>
-          <Icon name="settings" />
+          <Icon name="settings-gear" />
           Settings
         </button>
       </div>
@@ -264,7 +263,7 @@ function OverviewTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
       <div class="sub2api-stats-grid">
         <div class="sub2api-stat-card">
           <div class="sub2api-stat-icon balance">
-            <Icon name="wallet" />
+            <Icon name="download" />
           </div>
           <div class="sub2api-stat-info">
             <div class="sub2api-stat-value">${(wallet()?.balance ?? 0).toFixed(4)}</div>
@@ -273,7 +272,7 @@ function OverviewTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
         </div>
         <div class="sub2api-stat-card">
           <div class="sub2api-stat-icon today">
-            <Icon name="calendar" />
+            <Icon name="task" />
           </div>
           <div class="sub2api-stat-info">
             <div class="sub2api-stat-value">${(stats()?.today_cost ?? 0).toFixed(6)}</div>
@@ -282,7 +281,7 @@ function OverviewTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
         </div>
         <div class="sub2api-stat-card">
           <div class="sub2api-stat-icon month">
-            <Icon name="chart" />
+            <Icon name="status" />
           </div>
           <div class="sub2api-stat-info">
             <div class="sub2api-stat-value">${(stats()?.month_cost ?? 0).toFixed(4)}</div>
@@ -291,7 +290,7 @@ function OverviewTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
         </div>
         <div class="sub2api-stat-card">
           <div class="sub2api-stat-icon total">
-            <Icon name="layers" />
+            <Icon name="dot-grid" />
           </div>
           <div class="sub2api-stat-info">
             <div class="sub2api-stat-value">{(stats()?.total_tokens ?? 0).toLocaleString()}</div>
@@ -303,7 +302,7 @@ function OverviewTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
       <Show when={activeKey()}>
         <div class="sub2api-active-key-card">
           <div class="sub2api-active-key-header">
-            <Icon name="key" />
+            <Icon name="link" />
             <span>Active Key</span>
           </div>
           <div class="sub2api-active-key-detail">
@@ -319,13 +318,17 @@ function OverviewTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
 // ===== Keys Tab =====
 
 function KeysTab(props: { store: ReturnType<typeof createSub2ApiStore>; dialog: ReturnType<typeof useDialog> }) {
-  const [showCreate, setShowCreate] = createSignal(false)
+  const openCreate = () => {
+    props.dialog.push(() => (
+      <CreateKeyDialog store={props.store} onClose={() => props.dialog.close()} />
+    ))
+  }
 
   return (
     <div class="sub2api-keys">
       <div class="sub2api-section-header">
         <h3 class="sub2api-section-title">API Keys</h3>
-        <button class="sub2api-create-btn" onClick={() => setShowCreate(true)}>
+        <button class="sub2api-create-btn" onClick={openCreate}>
           <Icon name="plus" />
           Create Key
         </button>
@@ -334,9 +337,9 @@ function KeysTab(props: { store: ReturnType<typeof createSub2ApiStore>; dialog: 
       <Show when={props.store.keys.loading} fallback={
         <Show when={props.store.keys()?.length ?? 0 > 0} fallback={
           <div class="sub2api-empty">
-            <Icon name="key" />
+            <Icon name="link" />
             <p>No API keys yet</p>
-            <button class="sub2api-submit-btn" onClick={() => setShowCreate(true)}>Create Your First Key</button>
+            <button class="sub2api-submit-btn" onClick={openCreate}>Create Your First Key</button>
           </div>
         }>
           <div class="sub2api-keys-list">
@@ -347,13 +350,6 @@ function KeysTab(props: { store: ReturnType<typeof createSub2ApiStore>; dialog: 
         </Show>
       }>
         <div class="sub2api-loading"><Spinner /></div>
-      </Show>
-
-      <Show when={showCreate()}>
-        <CreateKeyDialog
-          store={props.store}
-          onClose={() => setShowCreate(false)}
-        />
       </Show>
     </div>
   )
@@ -384,7 +380,7 @@ function KeyCard(props: { keyInfo: ApiKeyInfo; store: ReturnType<typeof createSu
     <div class={`sub2api-key-card ${isActive() ? "active" : ""}`}>
       <div class="sub2api-key-card-header">
         <div class="sub2api-key-card-name">
-          <Icon name="key" />
+          <Icon name="link" />
           <span>{props.keyInfo.name}</span>
           <Show when={isActive()}>
             <span class="sub2api-active-badge">ACTIVE</span>
@@ -416,9 +412,9 @@ function KeyCard(props: { keyInfo: ApiKeyInfo; store: ReturnType<typeof createSu
         </div>
         <div class="sub2api-key-detail-row">
           <span class="sub2api-key-detail-label">Status</span>
-          <BadgeV2 variant={props.keyInfo.status === "active" ? "success" : "warning"}>
+          <span class="sub2api-badge" data-tone={props.keyInfo.status === "active" ? "success" : "warning"}>
             {props.keyInfo.status}
-          </BadgeV2>
+          </span>
         </div>
         <Show when={props.keyInfo.expires_at}>
           <div class="sub2api-key-detail-row">
@@ -476,7 +472,7 @@ function CreateKeyDialog(props: {
   }
 
   return (
-    <DialogV2 open onOpenChange={(v) => !v && props.onClose()}>
+    <DialogV2 size="normal">
       <div class="sub2api-dialog">
         <h2 class="sub2api-dialog-title">Create API Key</h2>
         <form onSubmit={handleCreate} class="sub2api-dialog-form">
@@ -616,7 +612,7 @@ function WalletTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
         </div>
         <div class="sub2api-wallet-action">
           <a href="https://llmapi.opkg.cn" target="_blank" class="sub2api-submit-btn">
-            <Icon name="external-link" />
+            <Icon name="square-arrow-top-right" />
             Recharge on Website
           </a>
         </div>
@@ -646,9 +642,9 @@ function WalletTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
                   {(tx) => (
                     <tr>
                       <td>
-                        <BadgeV2 variant={tx.type === "recharge" ? "success" : tx.type === "refund" ? "info" : "default"}>
+                        <span class="sub2api-badge" data-tone={tx.type === "recharge" ? "success" : tx.type === "refund" ? "info" : "default"}>
                           {tx.type}
-                        </BadgeV2>
+                        </span>
                       </td>
                       <td class={tx.type === "recharge" ? "sub2api-positive" : "sub2api-negative"}>
                         {tx.type === "recharge" ? "+" : "-"}${tx.amount.toFixed(2)}
@@ -686,7 +682,7 @@ function SettingsTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
               placeholder="https://llmapi.opkg.cn"
             />
             <button class="sub2api-icon-btn" onClick={() => props.store.setApiUrl("https://llmapi.opkg.cn")}>
-              <Icon name="undo" />
+              <Icon name="reset" />
             </button>
           </div>
           <p class="sub2api-field-help">Default: https://llmapi.opkg.cn</p>
@@ -697,7 +693,7 @@ function SettingsTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
         <h3 class="sub2api-section-title">Account</h3>
         <div class="sub2api-field">
           <button class="sub2api-btn-danger" onClick={() => props.store.logout()}>
-            <Icon name="log-out" />
+            <Icon name="arrow-left" />
             Logout from Sub2API
           </button>
         </div>
@@ -707,11 +703,11 @@ function SettingsTab(props: { store: ReturnType<typeof createSub2ApiStore> }) {
         <h3 class="sub2api-section-title">Links</h3>
         <div class="sub2api-links">
           <a href="https://llmapi.opkg.cn" target="_blank" class="sub2api-link">
-            <Icon name="external-link" />
+            <Icon name="square-arrow-top-right" />
             Official Website
           </a>
           <a href="https://llmapi.opkg.cn/dashboard" target="_blank" class="sub2api-link">
-            <Icon name="dashboard" />
+            <Icon name="dash" />
             Dashboard
           </a>
         </div>
